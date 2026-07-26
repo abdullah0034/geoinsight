@@ -20,6 +20,11 @@ public class StationService : IStationService
     {
         IEnumerable<Station> results = _stations;
 
+        if (!string.IsNullOrWhiteSpace(type))
+        {
+            results = results.Where(s => string.Equals(s.Type, type, StringComparison.OrdinalIgnoreCase));
+        }
+
         // Spatial filter: keep only stations within radiusKm of the reference point.
         if (lat.HasValue && lng.HasValue && radiusKm.HasValue)
         {
